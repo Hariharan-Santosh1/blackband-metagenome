@@ -1,7 +1,7 @@
 BBD Metagenome: Binning
 ================
-Your Name
-2026-11-17
+Hariharan Santosh
+2026-12-06
 
 ## Binning Assembled Contigs Using MetaBat 2
 
