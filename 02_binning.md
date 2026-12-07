@@ -1,7 +1,7 @@
 BBD Metagenome: Binning
 ================
 Hariharan Santosh
-2026-12-06
+2026-12-07
 
 ## Binning Assembled Contigs Using MetaBat 2
 
@@ -22,7 +22,7 @@ analysis to investigate their genes and functions.
 ### Process
 
 All the commands were executed in the metabat directory. Initially we
-assemble the depth information extracted from FLye’s assembly_info.txt
+assemble the depth information extracted from Flye’s assembly_info.txt
 and save it into depth_bbd.txt. These contigs were then reordered using
 their identifiers and retirved from the original assembly FASTA file
 using the samtools faidx.

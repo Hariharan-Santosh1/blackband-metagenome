@@ -1,7 +1,7 @@
 BBD Metagenome: Gene Annotation
 ================
 Hariharan Santosh
-2026-11-17
+2026-12-07
 
 ## Gene Identification and Functional Annotation using Prokka
 
@@ -10,14 +10,14 @@ Hariharan Santosh
 The goal of this step is to annotate the selected genome using a tool
 called Prokka. Annotation basically means finding the genes in a genome
 and predicting what they do. Prokka identifies protein coding genes, RNA
-genes and other genomic features in each bin. This provides an overvie
+genes and other genomic features in each bin. This provides an overview
 of the genetic capabilities of the microorganisms by showing they role
 within the community.
 
 ### Process
 
 All the commands are run within the prokka directory where we lsit the
-slected bins from the CheckM analysis.
+selected bins from the CheckM analysis.
 
 ``` bash
 cd prokka 
@@ -59,5 +59,5 @@ functions.
 | `.txt` | Summary of the annotation results             |
 
 The resulting annotations provides the information about the genes and
-potential functions enocded within the selected microbial genomes, which
-can be used for subsequent functional analaysis.
+potential functions encoded within the selected microbial genomes, which
+can be used for subsequent functional analysis.

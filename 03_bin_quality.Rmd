@@ -40,9 +40,9 @@ they can be used for later taxonomic and genomic analysis.
 
 ### Process
 
-All command were run in the checkm directory. First we assembled contigs
-and examine them to identify their lenghts and the largest contig
-(contig_121) is extracted seperately. The Metabat 2 genome bins are
+All commands were run in the checkm directory. First we assembled contigs
+and examine them to identify their lengths and the largest contig
+(contig_121) is extracted separately. The Metabat 2 genome bins are
 copied into the working directory to assess quality.
 
 ```{bash}
@@ -62,7 +62,7 @@ cp ../metabat/bins_bbd/*.fa bins_bbd/
 A slurm script (run_checkm_bbd.sh) was written to run CheckM on the HPC
 using the required computing resources. The script runs CheckM's
 lineage_wf workflow, which checks each bin for conserved marker genes
-expected for it's microbial lineage. Completness is estimated from how
+expected for it's microbial lineage. Completeness is estimated from how
 many of the expected marker genes are found, while contamination is
 estimated from marker genes that appear more than once suggesting that
 DNA from multiple organisms is mixed in the same bin.
@@ -111,7 +111,7 @@ cat checkm_results_bbd.txt | awk '$13>15{print $1}' > bbd_topbins.txt
 
 CheckM has successfully assessed the genome bins and generated
 completeness and contamination estimates , applying a completeness of
-greater than 15% resulted in 16 bins,including the seperately extracted
+greater than 15% resulted in 16 bins,including the separately extracted
 contig_121.
 
 | Bin ID     | Completeness | Contamination |

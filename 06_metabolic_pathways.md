@@ -1,7 +1,7 @@
 BBD Metagenome: Metabolic Pathways
 ================
 Hariharan Santosh
-2026-11-17
+2026-12-07
 
 <!--
 Explain what this step does and why, and copy each command you ran into a
@@ -15,8 +15,8 @@ bash chunk. R chunks run from the top of the repository.
 In this step, the genes found by Prokka are used to predict the
 metabolic pathways through the tool MinPath. A metabolic pathway is a
 series of chemical reactions that a microbe uses to make or break a
-molecule. MinPath looks at the enzymes fucntions linked to the annotated
-genes in each genome and then works out which pathay is most likely
+molecule. MinPath looks at the enzymes functions linked to the annotated
+genes in each genome and then works out which pathway is most likely
 present based on those enzymes. This allows us to understand what the
 microbes may be doing and what they can breakdown or produce.
 
@@ -98,7 +98,7 @@ A value of 1 indicates that the pathway is predicted while 0 indicates
 that is not retained by MinPath. As seen metabat.29 and metabat.32 are
 predicted with photosynthetic light reactions.
 
-#### Taxanomic classification
+#### Taxonomic classification
 
 The GTDB-Tk summary file is searched to identify the taxnomic
 classification of metabat.26 .

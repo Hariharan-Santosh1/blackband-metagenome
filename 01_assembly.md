@@ -1,7 +1,7 @@
 BBD Metagenome: Assembly
 ================
 Hariharan Santosh
-2026-12-06
+2026-12-07
 
 ## Metagenomic Assembly through Flye
 
@@ -10,8 +10,8 @@ Hariharan Santosh
 The goal of this step is to join raw sequencing reads into longer pieces
 of DNA, using a tool called Flye. The reads come from Oxford Nanopore
 sequencing, which produces long but fairly error prone reads. Flye finds
-reads that overlap and stiches them togather into contigs. A contig is a
-longer, continous stretch of DNA. Longer contigs are easier to analyse
+reads that overlap and stitches them together into contigs. A contig is
+a longer, continous stretch of DNA. Longer contigs are easier to analyse
 than many short and scattered reads. These contigs are the starting
 point for later steps, inlcuding identifying whihc microbes are present
 and studying what their genes do.

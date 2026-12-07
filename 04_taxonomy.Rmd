@@ -25,7 +25,7 @@ In this step, the selected genome bins are classified using a tool called GTDB-T
 
 ### Process
 
-All commands are run inside the gtdbtk directory. First, the bin IDs chosen earlier with CheckM are used to find their matching FASTA files. These files are the selected 16 genome bins from MetaBat 2 output directory. The commands copy them into one folder called genomes/. This puts all the bins in a single place, ready for taxonomic classification with GTD-Tk.
+All commands are run inside the gtdbtk directory. First, the bin IDs chosen earlier with CheckM are used to find their matching FASTA files. These files are the selected 16 genome bins from MetaBat 2 output directory. The commands copy them into one folder called genomes/. This puts all the bins in a single place, ready for taxonomic classification with GTDB-Tk.
 
 ```{bash}
 # Change directory to gtdbtk
@@ -41,7 +41,7 @@ while read bin; do cp "../metabat/bins_bbd/${bin}.fa" genomes/; done < ../checkm
 ls genomes/
 ```
 
-A SLURM shell script is created to run GTDB-Tk through the HPC environment using the required reference database and conputational resources. The script runs GTDB-Tk's classify_wf workflow, which compares the selected genomes against the Genome Taxanomy Database (GTDB) reference genomes using conserved marker genes and phylogenetic placement to determine their taxanomic identities. The -xa fa option specifies the FASTA file extension, while -skip_ani_screen option skips the average nucleotide identity screening stage. The classification results are saved in the out/ directory.
+A SLURM shell script is created to run GTDB-Tk through the HPC environment using the required reference database and computational resources. The script runs GTDB-Tk's classify_wf workflow, which compares the selected genomes against the Genome Taxonomy Database (GTDB) reference genomes using conserved marker genes and phylogenetic placement to determine their taxonomic identities. The -xa fa option specifies the FASTA file extension, while -skip_ani_screen option skips the average nucleotide identity screening stage. The classification results are saved in the out/ directory.
 
 ```{bash}
 #!/bin/bash
@@ -78,4 +78,4 @@ cp out/gtdbtk.bac120.summary.tsv .
 
 ### Result
 
-The main output file is gtdbtk.bac120.summary.tsv. , as it lists the taxonomic classification for each genome bin. Each classification inlcudes the domain, phylum, class, order, family, genus and species where these could be assigned. This tells us the microbial groups are represented by the selected bins. It also gives a starting point for the later genomic and functional analysis.
+The main output file is gtdbtk.bac120.summary.tsv , as it lists the taxonomic classification for each genome bin. Each classification inlcudes the domain, phylum, class, order, family, genus and species where these could be assigned. This tells us the microbial groups are represented by the selected bins. It also gives a starting point for the later genomic and functional analysis.

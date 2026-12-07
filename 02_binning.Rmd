@@ -26,7 +26,7 @@ In the second step , the assembled contigs are being grouped into collections ca
 
 ### Process
 
-All the commands were executed in the metabat directory. Initially we assemble the depth information extracted from FLye's assembly_info.txt and save it into depth_bbd.txt. These contigs were then reordered using their identifiers and retirved from the original assembly FASTA file using the samtools faidx.
+All the commands were executed in the metabat directory. Initially we assemble the depth information extracted from Flye's assembly_info.txt and save it into depth_bbd.txt. These contigs were then reordered using their identifiers and retirved from the original assembly FASTA file using the samtools faidx.
 
 ```{bash}
 cd metabat 
