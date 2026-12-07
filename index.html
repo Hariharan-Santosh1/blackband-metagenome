@@ -11,7 +11,7 @@
 
 <meta name="author" content="Hariharan Santosh" />
 
-<meta name="date" content="2026-12-06" />
+<meta name="date" content="2026-12-07" />
 
 <title>The Metagenome of Black Band Disease</title>
 
@@ -352,7 +352,7 @@ display: none;
 
 <h1 class="title toc-ignore">The Metagenome of Black Band Disease</h1>
 <h4 class="author">Hariharan Santosh</h4>
-<h4 class="date">2026-12-06</h4>
+<h4 class="date">2026-12-07</h4>
 
 </div>
 
@@ -374,7 +374,7 @@ If you add a step file, add a heading and a child chunk for it below.
 <p>The goal of this step is to join raw sequencing reads into longer
 pieces of DNA, using a tool called Flye. The reads come from Oxford
 Nanopore sequencing, which produces long but fairly error prone reads.
-Flye finds reads that overlap and stiches them togather into contigs. A
+Flye finds reads that overlap and stitches them together into contigs. A
 contig is a longer, continous stretch of DNA. Longer contigs are easier
 to analyse than many short and scattered reads. These contigs are the
 starting point for later steps, inlcuding identifying whihc microbes are
@@ -465,7 +465,7 @@ analysis to investigate their genes and functions.</p>
 <div id="process-1" class="section level3">
 <h3>Process</h3>
 <p>All the commands were executed in the metabat directory. Initially we
-assemble the depth information extracted from FLye’s assembly_info.txt
+assemble the depth information extracted from Flye’s assembly_info.txt
 and save it into depth_bbd.txt. These contigs were then reordered using
 their identifiers and retirved from the original assembly FASTA file
 using the samtools faidx.</p>
@@ -539,9 +539,9 @@ that they can be used for later taxonomic and genomic analysis.</p>
 </div>
 <div id="process-2" class="section level3">
 <h3>Process</h3>
-<p>All command were run in the checkm directory. First we assembled
-contigs and examine them to identify their lenghts and the largest
-contig (contig_121) is extracted seperately. The Metabat 2 genome bins
+<p>All commands were run in the checkm directory. First we assembled
+contigs and examine them to identify their lengths and the largest
+contig (contig_121) is extracted separately. The Metabat 2 genome bins
 are copied into the working directory to assess quality.</p>
 <pre class="bash"><code># Directory change to checkm
 cd checkm
@@ -557,7 +557,7 @@ cp ../metabat/bins_bbd/*.fa bins_bbd/</code></pre>
 <p>A slurm script (run_checkm_bbd.sh) was written to run CheckM on the
 HPC using the required computing resources. The script runs CheckM’s
 lineage_wf workflow, which checks each bin for conserved marker genes
-expected for it’s microbial lineage. Completness is estimated from how
+expected for it’s microbial lineage. Completeness is estimated from how
 many of the expected marker genes are found, while contamination is
 estimated from marker genes that appear more than once suggesting that
 DNA from multiple organisms is mixed in the same bin.</p>
@@ -595,7 +595,7 @@ cat checkm_results_bbd.txt | awk &#39;$13&gt;15{print $1}&#39; &gt; bbd_topbins.
 <h3>Result</h3>
 <p>CheckM has successfully assessed the genome bins and generated
 completeness and contamination estimates , applying a completeness of
-greater than 15% resulted in 16 bins,including the seperately extracted
+greater than 15% resulted in 16 bins,including the separately extracted
 contig_121.</p>
 <table>
 <thead>
@@ -660,7 +660,7 @@ chosen earlier with CheckM are used to find their matching FASTA files.
 These files are the selected 16 genome bins from MetaBat 2 output
 directory. The commands copy them into one folder called genomes/. This
 puts all the bins in a single place, ready for taxonomic classification
-with GTD-Tk.</p>
+with GTDB-Tk.</p>
 <pre class="bash"><code># Change directory to gtdbtk
 cd gtdbtk
 
@@ -673,11 +673,11 @@ while read bin; do cp &quot;../metabat/bins_bbd/${bin}.fa&quot; genomes/; done &
 # Verify the copied genome files
 ls genomes/</code></pre>
 <p>A SLURM shell script is created to run GTDB-Tk through the HPC
-environment using the required reference database and conputational
+environment using the required reference database and computational
 resources. The script runs GTDB-Tk’s classify_wf workflow, which
-compares the selected genomes against the Genome Taxanomy Database
+compares the selected genomes against the Genome Taxonomy Database
 (GTDB) reference genomes using conserved marker genes and phylogenetic
-placement to determine their taxanomic identities. The -xa fa option
+placement to determine their taxonomic identities. The -xa fa option
 specifies the FASTA file extension, while -skip_ani_screen option skips
 the average nucleotide identity screening stage. The classification
 results are saved in the out/ directory.</p>
@@ -707,7 +707,7 @@ cp out/gtdbtk.bac120.summary.tsv .
 </div>
 <div id="result-2" class="section level3">
 <h3>Result</h3>
-<p>The main output file is gtdbtk.bac120.summary.tsv. , as it lists the
+<p>The main output file is gtdbtk.bac120.summary.tsv , as it lists the
 taxonomic classification for each genome bin. Each classification
 inlcudes the domain, phylum, class, order, family, genus and species
 where these could be assigned. This tells us the microbial groups are
@@ -725,14 +725,14 @@ later genomic and functional analysis.</p>
 <p>The goal of this step is to annotate the selected genome using a tool
 called Prokka. Annotation basically means finding the genes in a genome
 and predicting what they do. Prokka identifies protein coding genes, RNA
-genes and other genomic features in each bin. This provides an overvie
+genes and other genomic features in each bin. This provides an overview
 of the genetic capabilities of the microorganisms by showing they role
 within the community.</p>
 </div>
 <div id="process-4" class="section level3">
 <h3>Process</h3>
 <p>All the commands are run within the prokka directory where we lsit
-the slected bins from the CheckM analysis.</p>
+the selected bins from the CheckM analysis.</p>
 <pre class="bash"><code>cd prokka 
 cat ../checkm/bbd_topbins.txt</code></pre>
 <p>This command assigns the name metabat.5 to the genome bin and runs
@@ -790,8 +790,8 @@ functions.</p>
 </tbody>
 </table>
 <p>The resulting annotations provides the information about the genes
-and potential functions enocded within the selected microbial genomes,
-which can be used for subsequent functional analaysis.</p>
+and potential functions encoded within the selected microbial genomes,
+which can be used for subsequent functional analysis.</p>
 </div>
 </div>
 </div>
@@ -808,8 +808,8 @@ bash chunk. R chunks run from the top of the repository.
 <p>In this step, the genes found by Prokka are used to predict the
 metabolic pathways through the tool MinPath. A metabolic pathway is a
 series of chemical reactions that a microbe uses to make or break a
-molecule. MinPath looks at the enzymes fucntions linked to the annotated
-genes in each genome and then works out which pathay is most likely
+molecule. MinPath looks at the enzymes functions linked to the annotated
+genes in each genome and then works out which pathway is most likely
 present based on those enzymes. This allows us to understand what the
 microbes may be doing and what they can breakdown or produce.</p>
 </div>
@@ -899,8 +899,8 @@ photosynthesis light reactions.</p>
 indicates that is not retained by MinPath. As seen metabat.29 and
 metabat.32 are predicted with photosynthetic light reactions.</p>
 </div>
-<div id="taxanomic-classification" class="section level4">
-<h4>Taxanomic classification</h4>
+<div id="taxonomic-classification" class="section level4">
+<h4>Taxonomic classification</h4>
 <p>The GTDB-Tk summary file is searched to identify the taxnomic
 classification of metabat.26 .</p>
 <pre class="bash"><code>grep &#39;metabat.26&#39; ../gtdbtk/gtdbtk.bac120.summary.tsv</code></pre>
